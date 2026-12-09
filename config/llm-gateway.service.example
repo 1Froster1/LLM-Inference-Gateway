@@ -1,0 +1,17 @@
+[Unit]
+Description=LLM Inference Gateway
+After=network.target
+
+[Service]
+Type=simple
+User=llm-gateway
+Group=llm-gateway
+EnvironmentFile=/etc/llm-gateway/gateway.env
+# Replace 127.0.0.1 with the vLLM IPv4 address when it runs on another host.
+ExecStart=/opt/llm-gateway/llm_gateway 127.0.0.1 8080 8000
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

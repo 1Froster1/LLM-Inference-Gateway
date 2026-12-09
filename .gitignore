@@ -1,0 +1,8 @@
+# Local runtime configuration and secrets
+/config/*.env
+!/config/*.env.example
+
+# Conventional local environment files
+.env
+.env.*
+!.env.example
