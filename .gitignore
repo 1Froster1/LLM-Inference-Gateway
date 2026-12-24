@@ -1,0 +1,33 @@
+# Credentials and machine configuration
+.env
+.env.*
+!.env.example
+config/*.env
+!config/*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+# Generated files
+/build/
+/TestSetup/
+/benchmarks/results/
+/benchmarks/latest-result.txt
+__pycache__/
+*.py[cod]
+*.log
+nohup.out
+*.AppImage
+*.deb
+*.so
+*.so.*
+*.o
+*.a
+# Editor and local files
+.vscode/
+.idea/
+.DS_Store
+*Zone.Identifier
+*.orig
+*.bak
