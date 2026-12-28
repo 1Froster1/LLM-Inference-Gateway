@@ -75,7 +75,7 @@ set +a
 | --- | ---: | --- |
 | `LLM_GATEWAY_API_KEYS` | 必填 | 逗号分隔的访问密钥列表 |
 | `LLM_GATEWAY_MAX_INFLIGHT` | 3 | 最大同时执行的推理请求数，正整数，范围 1–65535；可选位置参数优先于环境变量 |
-| `LLM_GATEWAY_QUEUE_CAPACITY` | 9 | 最大等待请求数，正整数，范围 1–65535 |
+| `LLM_GATEWAY_QUEUE_CAPACITY` | 9 | 最大等待请求数，正整数，范围 1–65535；当前部署配置为 30 |
 | `LLM_GATEWAY_QUEUE_TIMEOUT_MS` | 60000 | 请求在队列中的最长等待时间 |
 | `LLM_GATEWAY_TOTAL_TIMEOUT_MS` | 300000 | 从请求就绪到响应完成的总时限 |
 | `LLM_GATEWAY_FIRST_BYTE_TIMEOUT_MS` | 30000 | 连接、上传与等待 vLLM 首字节的时限 |
@@ -97,19 +97,3 @@ set +a
 ## Qt 可视化监控台
 
 已加入基于 Qt 6 Widgets 的桌面监控界面，支持状态圆环、趋势图、来源 IP 排行、请求详情与流式推理测试。构建、启动及监控接口说明见 [ui/README.md](ui/README.md)。
-
-## 验证与开发
-
-Linux 完整构建需要 C++20 编译器、CMake、pthread、pkg-config 与 jsoncpp；Qt 监控台额外需要 Qt 6 Widgets、Network、Charts。Ubuntu 示例：
-
-```bash
-sudo apt install build-essential cmake ninja-build pkg-config libjsoncpp-dev qt6-base-dev qt6-base-dev-tools libqt6charts6-dev
-cmake -S . -B build/qt-check -G Ninja -DBUILD_GATEWAY_CONSOLE=ON
-cmake --build build/qt-check -j2
-python3 test/gateway_concurrency.py
-python3 test/monitor_integration.py
-```
-
-模拟测试使用临时端口和测试密钥，不需要真实 vLLM。Qt 连接测试见 [ui/README.md](ui/README.md)，真实模型压测见 [benchmarks/README.md](benchmarks/README.md)。`base/`、`tcp/`、`http/`、`log/`、`timer/` 及 `static/`、`files/` 保留基础网络库与 webserver 演示；独立推理网关入口为 `gateway/main.cpp`。
-
-源码仓库不包含运行配置、压测原始记录、安装包和第三方运行库。根据模板在本机创建配置，勿提交真实 API Key、客户端 IP、请求记录或本机地址。

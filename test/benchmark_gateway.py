@@ -254,7 +254,7 @@ if __name__=='__main__':
     parser.add_argument('--url',default='http://127.0.0.1:8080')
     parser.add_argument('--upstream',default='http://127.0.0.1:8000')
     parser.add_argument('--model',default='Qwen3.5-9B')
-    parser.add_argument('--model-path',required=True,help='Local tokenizer/model directory')
+    parser.add_argument('--model-path',default='/home/user/models/Qwen3.5-9B-AWQ')
     parser.add_argument('--gateway-pid',type=int,required=True)
     parser.add_argument('--output',default='benchmarks/results/run-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     asyncio.run(main(parser.parse_args()))
